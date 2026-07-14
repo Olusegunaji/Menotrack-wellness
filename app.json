@@ -1,0 +1,56 @@
+{
+  "expo": {
+    "name": "MenoTrack Wellness",
+    "slug": "menotrack-wellness",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "menotrack",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.menotrack.wellness",
+      "infoPlist": {
+        "NSFaceIDUsageDescription": "MenoTrack uses Face ID to keep your health data private and locked."
+      }
+    },
+    "android": {
+      "package": "com.menotrack.wellness",
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "USE_BIOMETRIC",
+        "USE_FINGERPRINT",
+        "SCHEDULE_EXACT_ALARM"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-sqlite",
+      "expo-sharing",
+      "expo-secure-store",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icon.png",
+          "color": "#4A7FA7"
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "MenoTrack uses Face ID to keep your health data private and locked."
+        }
+      ],
+      "@react-native-community/datetimepicker"
+    ]
+  }
+}

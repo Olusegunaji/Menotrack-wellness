@@ -1,0 +1,131 @@
+// MenoTrack color system.
+// Primary: calming mid-tone blue. Secondary: soft lavender. Accent: warm coral (CTAs, "logged today").
+
+const palette = {
+  blue50: '#EEF4F9',
+  blue100: '#D7E6F0',
+  blue200: '#AFCCE1',
+  blue300: '#87B2D2',
+  blue400: '#6398BE',
+  blue500: '#4A7FA7',
+  blue600: '#3D6A8C',
+  blue700: '#305471',
+  blue800: '#233E52',
+  blue900: '#182B3A',
+
+  lavender50: '#F5F1FA',
+  lavender100: '#E9E1F3',
+  lavender200: '#D6C7E8',
+  lavender300: '#C3ADDD',
+  lavender400: '#B8A9D9',
+  lavender500: '#9C87C4',
+  lavender600: '#8069A8',
+  lavender700: '#655183',
+  lavender800: '#463A5C',
+  lavender900: '#2E2640',
+
+  coral50: '#FDF3F0',
+  coral100: '#FBE2DA',
+  coral200: '#F8CABC',
+  coral300: '#F6B6A3',
+  coral400: '#F4A896',
+  coral500: '#EE8A72',
+  coral600: '#D96A50',
+  coral700: '#B54F39',
+  coral800: '#7D3826',
+  coral900: '#4E2318',
+
+  neutral0: '#FFFFFF',
+  neutral50: '#FAFAF9',
+  neutral100: '#F4F2F0',
+  neutral200: '#E7E3E0',
+  neutral300: '#D3CCC7',
+  neutral400: '#A79E98',
+  neutral500: '#7C7570',
+  neutral600: '#5C5652',
+  neutral700: '#443F3C',
+  neutral800: '#2C2926',
+  neutral900: '#1A1817',
+  neutral950: '#100F0E',
+
+  success: '#6FA98A',
+  warning: '#E0A94A',
+  danger: '#D3675A',
+};
+
+export type SeverityLevel = 1 | 2 | 3 | 4 | 5;
+
+// A calm sequential scale for severity 1-5, moving from lavender (mild) to coral (severe).
+export const severityScale: Record<SeverityLevel, string> = {
+  1: palette.lavender200,
+  2: palette.lavender400,
+  3: '#CFA79B',
+  4: palette.coral400,
+  5: palette.coral600,
+};
+
+export const lightTheme = {
+  mode: 'light' as const,
+  background: palette.neutral50,
+  surface: palette.neutral0,
+  surfaceAlt: palette.blue50,
+  card: palette.neutral0,
+  border: palette.neutral200,
+  text: palette.neutral900,
+  textSecondary: palette.neutral600,
+  textMuted: palette.neutral400,
+  primary: palette.blue500,
+  primaryDark: palette.blue700,
+  primaryLight: palette.blue100,
+  onPrimary: palette.neutral0,
+  secondary: palette.lavender400,
+  secondaryDark: palette.lavender700,
+  secondaryLight: palette.lavender100,
+  onSecondary: palette.neutral900,
+  accent: palette.coral400,
+  accentDark: palette.coral600,
+  accentLight: palette.coral100,
+  onAccent: palette.neutral900,
+  success: palette.success,
+  warning: palette.warning,
+  danger: palette.danger,
+  tabBarBackground: palette.neutral0,
+  tabBarInactive: palette.neutral400,
+  overlay: 'rgba(26, 24, 23, 0.45)',
+  palette,
+};
+
+export const darkTheme = {
+  mode: 'dark' as const,
+  background: palette.neutral950,
+  surface: palette.neutral900,
+  surfaceAlt: palette.blue900,
+  card: palette.neutral800,
+  border: palette.neutral700,
+  text: palette.neutral50,
+  textSecondary: palette.neutral300,
+  textMuted: palette.neutral500,
+  primary: palette.blue300,
+  primaryDark: palette.blue100,
+  primaryLight: palette.blue800,
+  onPrimary: palette.neutral950,
+  secondary: palette.lavender300,
+  secondaryDark: palette.lavender100,
+  secondaryLight: palette.lavender800,
+  onSecondary: palette.neutral950,
+  accent: palette.coral300,
+  accentDark: palette.coral100,
+  accentLight: palette.coral800,
+  onAccent: palette.neutral950,
+  success: palette.success,
+  warning: palette.warning,
+  danger: palette.danger,
+  tabBarBackground: palette.neutral900,
+  tabBarInactive: palette.neutral500,
+  overlay: 'rgba(0, 0, 0, 0.6)',
+  palette,
+};
+
+export type Theme = Omit<typeof lightTheme, 'mode'> & { mode: 'light' | 'dark' };
+
+export default palette;
