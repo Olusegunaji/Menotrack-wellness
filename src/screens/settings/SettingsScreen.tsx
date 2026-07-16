@@ -37,6 +37,7 @@ export function SettingsScreen() {
   const [deleting, setDeleting] = useState(false);
 
   const menuItems: MenuItem[] = [
+    { icon: 'person-outline', title: 'My Profile', onPress: () => navigation.navigate('Profile') },
     { icon: 'notifications-outline', title: 'Reminders', onPress: () => navigation.navigate('ReminderSettings') },
     { icon: 'lock-closed-outline', title: 'App Lock', onPress: () => navigation.navigate('AppLockSettings') },
     { icon: 'download-outline', title: 'Export & Reports', onPress: () => navigation.navigate('ExportData') },

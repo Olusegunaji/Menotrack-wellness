@@ -2,6 +2,7 @@ import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { SettingsStackParamList } from './types';
 import { SettingsScreen } from '@/screens/settings/SettingsScreen';
+import { ProfileScreen } from '@/screens/settings/ProfileScreen';
 import { ExportDataScreen } from '@/screens/settings/ExportDataScreen';
 import { ReminderSettingsScreen } from '@/screens/settings/ReminderSettingsScreen';
 import { AppLockSettingsScreen } from '@/screens/settings/AppLockSettingsScreen';
@@ -22,6 +23,7 @@ export function SettingsStackNavigator() {
       }}
     >
       <Stack.Screen name="SettingsScreen" component={SettingsScreen} options={{ title: 'Settings' }} />
+      <Stack.Screen name="Profile" component={ProfileScreen} options={{ title: 'My Profile' }} />
       <Stack.Screen name="ExportData" component={ExportDataScreen} options={{ title: 'Export & Reports' }} />
       <Stack.Screen name="ReminderSettings" component={ReminderSettingsScreen} options={{ title: 'Reminders' }} />
       <Stack.Screen name="AppLockSettings" component={AppLockSettingsScreen} options={{ title: 'App Lock' }} />

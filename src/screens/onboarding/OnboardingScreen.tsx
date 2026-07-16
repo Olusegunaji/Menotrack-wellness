@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@/contexts/ThemeContext';
 import { useAppState } from '@/contexts/AppStateContext';
 import { useAuthLock } from '@/contexts/AuthLockContext';
 import { Button } from '@/components/Button';
+import { ProfileQuestions, ProfileQuestionsValue } from '@/components/ProfileQuestions';
 import { typography } from '@/constants/typography';
 import { spacing, radius } from '@/constants/spacing';
+import { saveUserProfile } from '@/db/profileRepo';
 
 interface Step {
   icon: keyof typeof Ionicons.glyphMap;
@@ -43,8 +45,16 @@ export function OnboardingScreen() {
   const { setLockEnabled } = useAuthLock();
   const [step, setStep] = useState(0);
   const [lockChoice, setLockChoice] = useState<boolean | null>(null);
-  const isLockStep = step === STEPS.length;
-  const isLastStep = step === STEPS.length; // lock step is the final step
+  const [profileValue, setProfileValue] = useState<ProfileQuestionsValue>({
+    name: '',
+    age: '',
+    stage: null,
+    hrtStatus: null,
+    topSymptoms: [],
+  });
+  const isProfileStep = step === STEPS.length;
+  const isLockStep = step === STEPS.length + 1;
+  const isLastStep = isLockStep; // lock step is the final step
 
   const accentColorFor = (accent: Step['accent']) =>
     accent === 'primary' ? theme.primary : accent === 'secondary' ? theme.secondary : theme.accent;
@@ -53,13 +63,29 @@ export function OnboardingScreen() {
     if (lockChoice) {
       await setLockEnabled(true);
     }
+    const parsedAge = Number.parseInt(profileValue.age, 10);
+    await saveUserProfile({
+      name: profileValue.name.trim() ? profileValue.name.trim() : null,
+      age: Number.isFinite(parsedAge) && parsedAge > 0 ? parsedAge : null,
+      stage: profileValue.stage,
+      hrtStatus: profileValue.hrtStatus,
+      topSymptoms: profileValue.topSymptoms,
+    });
     await completeOnboarding();
   };
 
   return (
     <SafeAreaView style={[styles.safeArea, { backgroundColor: theme.background }]}>
       <View style={styles.content}>
-        {!isLockStep ? (
+        {isProfileStep ? (
+          <ScrollView style={styles.profileScroll} showsVerticalScrollIndicator={false}>
+            <Text style={[typography.headline, { color: theme.text, marginTop: spacing.sm }]}>Tell us a bit about you</Text>
+            <Text style={[typography.body, { color: theme.textSecondary, marginTop: spacing.xs, marginBottom: spacing.sm }]}>
+              Every question here is optional and just helps personalize the app — skip anything you&apos;d rather not answer.
+            </Text>
+            <ProfileQuestions value={profileValue} onChange={setProfileValue} />
+          </ScrollView>
+        ) : !isLockStep ? (
           <View style={styles.stepBody}>
             <View style={[styles.iconCircle, { backgroundColor: `${accentColorFor(STEPS[step].accent)}22` }]}>
               <Ionicons name={STEPS[step].icon} size={40} color={accentColorFor(STEPS[step].accent)} />
@@ -108,7 +134,7 @@ export function OnboardingScreen() {
         )}
 
         <View style={styles.dots}>
-          {[...STEPS, {}].map((_, i) => (
+          {[...STEPS, {}, {}].map((_, i) => (
             <View
               key={i}
               style={[
@@ -149,6 +175,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: spacing.md,
+  },
+  profileScroll: {
+    flex: 1,
   },
   iconCircle: {
     width: 88,

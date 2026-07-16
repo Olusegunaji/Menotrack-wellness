@@ -14,9 +14,10 @@ import { useTheme } from '@/contexts/ThemeContext';
 import { typography } from '@/constants/typography';
 import { spacing } from '@/constants/spacing';
 import { severityScale } from '@/constants/colors';
-import { getSymptom, SEVERITY_LABELS, SYMPTOMS } from '@/constants/symptoms';
+import { getSymptom, SEVERITY_LABELS, SYMPTOMS, SymptomKey } from '@/constants/symptoms';
 import { createSymptomLog, getTodaysSymptomLogs } from '@/db/symptomRepo';
 import { getAllCycleLogs, getCurrentCycleLog, predictNextCycle, CyclePrediction } from '@/db/cycleRepo';
+import { getUserProfile } from '@/db/profileRepo';
 import { SymptomLog, CycleLog } from '@/db/types';
 import { formatDisplayDate, formatDisplayTime, currentCycleDay } from '@/utils/date';
 import { HomeStackParamList } from '@/navigation/types';
@@ -27,11 +28,10 @@ type Navigation = NativeStackNavigationProp<HomeStackParamList>;
 // to fill the ring and feel like a small win on a day with a few entries.
 const DAILY_LOG_GOAL = 3;
 
-function greeting(): string {
+function greeting(name: string | null): string {
   const hour = new Date().getHours();
-  if (hour < 12) return 'Good morning';
-  if (hour < 18) return 'Good afternoon';
-  return 'Good evening';
+  const base = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+  return name ? `${base}, ${name}` : base;
 }
 
 export function HomeScreen() {
@@ -43,16 +43,21 @@ export function HomeScreen() {
   const [todaysLogs, setTodaysLogs] = useState<SymptomLog[]>([]);
   const [currentCycle, setCurrentCycle] = useState<CycleLog | null>(null);
   const [prediction, setPrediction] = useState<CyclePrediction | null>(null);
+  const [profileName, setProfileName] = useState<string | null>(null);
+  const [topSymptoms, setTopSymptoms] = useState<SymptomKey[]>([]);
 
   const load = useCallback(async () => {
-    const [logs, current, allCycles] = await Promise.all([
+    const [logs, current, allCycles, profile] = await Promise.all([
       getTodaysSymptomLogs(),
       getCurrentCycleLog(),
       getAllCycleLogs(),
+      getUserProfile(),
     ]);
     setTodaysLogs(logs);
     setCurrentCycle(current);
     setPrediction(predictNextCycle(allCycles));
+    setProfileName(profile.name);
+    setTopSymptoms(profile.topSymptoms);
     setLoading(false);
   }, []);
 
@@ -69,7 +74,7 @@ export function HomeScreen() {
     setLogging(false);
   };
 
-  const quickSymptoms = SYMPTOMS.filter((s) => s.quickLoggable);
+  const quickSymptoms = topSymptoms.length > 0 ? topSymptoms.map(getSymptom) : SYMPTOMS.filter((s) => s.quickLoggable);
 
   if (loading) {
     return (
@@ -83,7 +88,7 @@ export function HomeScreen() {
     <ScreenContainer>
       <View style={styles.header}>
         <View style={styles.headerText}>
-          <Text style={[typography.headline, { color: theme.text }]}>{greeting()}</Text>
+          <Text style={[typography.headline, { color: theme.text }]}>{greeting(profileName)}</Text>
           <Text style={[typography.bodyLarge, { color: theme.textSecondary, marginTop: spacing.xs }]}>
             How are you feeling today?
           </Text>

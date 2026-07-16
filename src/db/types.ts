@@ -44,3 +44,17 @@ export interface SleepLog {
   notes: string | null;
   created_at: string;
 }
+
+export type MenopauseStage = 'perimenopause' | 'menopause' | 'postmenopause' | 'not_sure';
+export type HrtStatus = 'yes' | 'no' | 'not_sure';
+
+// Stored as a single JSON blob under the `settings` table (see profileRepo) — this is
+// one row of lightweight self-reported context, not a log series, so it doesn't need its
+// own table. Every field is optional; nothing here gates any part of the app.
+export interface UserProfile {
+  name: string | null;
+  age: number | null;
+  stage: MenopauseStage | null;
+  hrtStatus: HrtStatus | null;
+  topSymptoms: SymptomKey[];
+}

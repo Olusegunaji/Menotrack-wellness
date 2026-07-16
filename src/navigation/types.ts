@@ -32,6 +32,7 @@ export type LearnStackParamList = {
 
 export type SettingsStackParamList = {
   SettingsScreen: undefined;
+  Profile: undefined;
   ExportData: undefined;
   ReminderSettings: undefined;
   AppLockSettings: undefined;
