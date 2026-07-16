@@ -8,7 +8,7 @@ import { Card } from '@/components/Card';
 import { ChartCard } from '@/components/ChartCard';
 import { EmptyState } from '@/components/EmptyState';
 import { useTheme } from '@/contexts/ThemeContext';
-import { typography } from '@/constants/typography';
+import { fontFamily, typography } from '@/constants/typography';
 import { spacing } from '@/constants/spacing';
 import { severityScale } from '@/constants/colors';
 import { getSymptom, SEVERITY_LABELS, SymptomKey } from '@/constants/symptoms';
@@ -88,7 +88,7 @@ export function SymptomTrendDetailScreen() {
                 ) : null}
               </View>
               <View style={[styles.severityBadge, { backgroundColor: severityScale[log.severity] }]}>
-                <Text style={[typography.caption, { color: theme.palette.neutral900, fontWeight: '700' }]}>
+                <Text style={[typography.caption, { color: theme.palette.neutral900, fontFamily: fontFamily.sans.bold }]}>
                   {SEVERITY_LABELS[log.severity]}
                 </Text>
               </View>

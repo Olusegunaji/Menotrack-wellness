@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@/contexts/ThemeContext';
 import { radius, spacing } from '@/constants/spacing';
-import { typography } from '@/constants/typography';
+import { fontFamily, typography } from '@/constants/typography';
 
 interface ChipProps {
   label: string;
@@ -28,7 +28,12 @@ export function Chip({ label, icon, selected = false, onPress }: ChipProps) {
       {icon ? (
         <Ionicons name={icon} size={16} color={selected ? theme.secondaryDark : theme.textSecondary} style={styles.icon} />
       ) : null}
-      <Text style={[typography.small, { color: selected ? theme.secondaryDark : theme.textSecondary, fontWeight: '600' }]}>
+      <Text
+        style={[
+          typography.small,
+          { color: selected ? theme.secondaryDark : theme.textSecondary, fontFamily: fontFamily.sans.semibold },
+        ]}
+      >
         {label}
       </Text>
     </Pressable>

@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
   base: {
     paddingVertical: spacing.md - 2,
     paddingHorizontal: spacing.lg,
-    borderRadius: radius.pill,
+    borderRadius: radius.button,
     alignItems: 'center',
     justifyContent: 'center',
   },

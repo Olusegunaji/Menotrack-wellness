@@ -9,6 +9,7 @@ import { Card } from '@/components/Card';
 import { Chip } from '@/components/Chip';
 import { Button } from '@/components/Button';
 import { EmptyState } from '@/components/EmptyState';
+import { WellnessRing } from '@/components/WellnessRing';
 import { useTheme } from '@/contexts/ThemeContext';
 import { typography } from '@/constants/typography';
 import { spacing } from '@/constants/spacing';
@@ -21,6 +22,10 @@ import { formatDisplayDate, formatDisplayTime, currentCycleDay } from '@/utils/d
 import { HomeStackParamList } from '@/navigation/types';
 
 type Navigation = NativeStackNavigationProp<HomeStackParamList>;
+
+// A soft, encouraging daily target for the wellness ring — not a requirement, just enough
+// to fill the ring and feel like a small win on a day with a few entries.
+const DAILY_LOG_GOAL = 3;
 
 function greeting(): string {
   const hour = new Date().getHours();
@@ -76,10 +81,19 @@ export function HomeScreen() {
 
   return (
     <ScreenContainer>
-      <Text style={[typography.headline, { color: theme.text }]}>{greeting()}</Text>
-      <Text style={[typography.bodyLarge, { color: theme.textSecondary, marginTop: spacing.xs }]}>
-        How are you feeling today?
-      </Text>
+      <View style={styles.header}>
+        <View style={styles.headerText}>
+          <Text style={[typography.headline, { color: theme.text }]}>{greeting()}</Text>
+          <Text style={[typography.bodyLarge, { color: theme.textSecondary, marginTop: spacing.xs }]}>
+            How are you feeling today?
+          </Text>
+        </View>
+        <WellnessRing
+          progress={todaysLogs.length / DAILY_LOG_GOAL}
+          centerLabel={String(todaysLogs.length)}
+          centerSubLabel="logged today"
+        />
+      </View>
 
       <View style={{ marginTop: spacing.lg }}>
         <Button
@@ -176,6 +190,15 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  headerText: {
+    flex: 1,
+    marginRight: spacing.md,
   },
   chipRow: {
     flexDirection: 'row',

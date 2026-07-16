@@ -4,7 +4,7 @@ import Slider from '@react-native-community/slider';
 import { useTheme } from '@/contexts/ThemeContext';
 import { severityScale, SeverityLevel } from '@/constants/colors';
 import { SEVERITY_LABELS } from '@/constants/symptoms';
-import { typography } from '@/constants/typography';
+import { fontFamily, typography } from '@/constants/typography';
 import { spacing } from '@/constants/spacing';
 
 interface SeveritySliderProps {
@@ -21,7 +21,7 @@ export function SeveritySlider({ value, onChange }: SeveritySliderProps) {
       <View style={styles.header}>
         <Text style={[typography.bodyMedium, { color: theme.text }]}>Severity</Text>
         <View style={[styles.badge, { backgroundColor: color }]}>
-          <Text style={[typography.small, { color: theme.palette.neutral900, fontWeight: '700' }]}>
+          <Text style={[typography.small, { color: theme.palette.neutral900, fontFamily: fontFamily.sans.bold }]}>
             {value} · {SEVERITY_LABELS[value]}
           </Text>
         </View>
