@@ -14,12 +14,14 @@ export function LockScreen() {
   const [failed, setFailed] = useState(false);
 
   const tryUnlock = async () => {
-    setFailed(false);
     const success = await authenticate();
-    if (!success) setFailed(true);
+    setFailed(!success);
   };
 
   useEffect(() => {
+    // Kicks off the biometric prompt against the device's auth hardware on mount —
+    // a genuine external-system side effect, not derived state.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     tryUnlock();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

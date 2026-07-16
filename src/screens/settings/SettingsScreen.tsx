@@ -11,7 +11,7 @@ import { Button } from '@/components/Button';
 import { useTheme, ThemePreference } from '@/contexts/ThemeContext';
 import { useSubscription } from '@/contexts/SubscriptionContext';
 import { typography } from '@/constants/typography';
-import { spacing, radius } from '@/constants/spacing';
+import { spacing } from '@/constants/spacing';
 import { deleteAllData } from '@/db/dataManagement';
 import { SettingsStackParamList } from '@/navigation/types';
 

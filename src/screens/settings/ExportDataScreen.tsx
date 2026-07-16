@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Alert, Text, View } from 'react-native';
+import { Alert, Text } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { ScreenContainer } from '@/components/ScreenContainer';
 import { SectionHeader } from '@/components/SectionHeader';
@@ -33,7 +33,7 @@ export function ExportDataScreen() {
       <SectionHeader title="Backup your data" />
       <Card>
         <Text style={[typography.small, { color: theme.textSecondary, marginBottom: spacing.md }]}>
-          Export everything you've logged as a file you control. Nothing is uploaded anywhere — you choose where it
+          Export everything you&apos;ve logged as a file you control. Nothing is uploaded anywhere — you choose where it
           goes when you share or save it.
         </Text>
         <Button

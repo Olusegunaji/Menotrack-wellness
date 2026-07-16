@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Slider from '@react-native-community/slider';
 import { useFocusEffect } from '@react-navigation/native';
@@ -26,6 +26,7 @@ export function SleepLogScreen() {
   const [wakeups, setWakeups] = useState(0);
   const [recent, setRecent] = useState<SleepLog[]>([]);
   const [saving, setSaving] = useState(false);
+  const [syncedDate, setSyncedDate] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     const range = lastNDaysRange(7);
@@ -38,16 +39,14 @@ export function SleepLogScreen() {
     }, [load])
   );
 
-  useEffect(() => {
-    const dateOnly = toDateOnly(date);
-    const existing = recent.find((r) => r.date === dateOnly);
-    if (existing) {
-      setHours(existing.hours_slept ?? 7);
-      setQuality(existing.quality ?? 3);
-      setWakeups(existing.night_sweat_wakeups);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [date, recent.length]);
+  const dateOnly = toDateOnly(date);
+  const existingLog = recent.find((r) => r.date === dateOnly);
+  if (existingLog && syncedDate !== dateOnly) {
+    setSyncedDate(dateOnly);
+    setHours(existingLog.hours_slept ?? 7);
+    setQuality(existingLog.quality ?? 3);
+    setWakeups(existingLog.night_sweat_wakeups);
+  }
 
   const save = async () => {
     setSaving(true);

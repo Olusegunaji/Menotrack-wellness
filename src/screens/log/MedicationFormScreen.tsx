@@ -20,7 +20,6 @@ import {
   updateMedicationNotificationIds,
 } from '@/db/medicationRepo';
 import { cancelMedicationReminders, scheduleMedicationReminders } from '@/utils/notifications';
-import { LogStackParamList } from '@/navigation/types';
 
 type ParamList = { MedicationForm: { medicationId?: string } | undefined };
 

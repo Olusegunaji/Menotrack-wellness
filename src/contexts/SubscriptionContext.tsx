@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 import Purchases, { CustomerInfo, PurchasesOffering, PurchasesPackage } from 'react-native-purchases';
 import { ENTITLEMENT_ID, FREE_TRIAL_DAYS, OFFERING_ID, REVENUECAT_API_KEYS } from '@/constants/subscription';
@@ -74,11 +74,16 @@ export function SubscriptionProvider({ children }: { children: React.ReactNode }
     })();
   }, []);
 
-  const trialDaysRemaining = useMemo(() => {
-    if (!trialStartedAt) return FREE_TRIAL_DAYS;
+  const [trialDaysRemaining, setTrialDaysRemaining] = useState(FREE_TRIAL_DAYS);
+
+  useEffect(() => {
+    // Date.now() is impure and can't be called during render; this effect is the
+    // sanctioned escape hatch for deriving a wall-clock-based value.
+    if (!trialStartedAt) return;
     const elapsedMs = Date.now() - new Date(trialStartedAt).getTime();
     const elapsedDays = elapsedMs / (1000 * 60 * 60 * 24);
-    return Math.max(0, Math.ceil(FREE_TRIAL_DAYS - elapsedDays));
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setTrialDaysRemaining(Math.max(0, Math.ceil(FREE_TRIAL_DAYS - elapsedDays)));
   }, [trialStartedAt]);
 
   const isTrialActive = trialDaysRemaining > 0;

@@ -3,7 +3,6 @@ import { Switch, Text, View } from 'react-native';
 import { ScreenContainer } from '@/components/ScreenContainer';
 import { SectionHeader } from '@/components/SectionHeader';
 import { Card } from '@/components/Card';
-import { Button } from '@/components/Button';
 import { TimeField } from '@/components/DateTimeField';
 import { useTheme } from '@/contexts/ThemeContext';
 import { typography } from '@/constants/typography';
@@ -57,7 +56,7 @@ export function ReminderSettingsScreen() {
           <View style={{ marginTop: spacing.md }}>
             <TimeField label="Reminder time" value={time} onChange={applyTime} />
             <Text style={[typography.caption, { color: theme.textMuted }]}>
-              "How are you feeling today?" — a gentle nudge, not a demand.
+              &quot;How are you feeling today?&quot; — a gentle nudge, not a demand.
             </Text>
           </View>
         ) : null}

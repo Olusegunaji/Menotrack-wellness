@@ -9,7 +9,7 @@ import { Button } from '@/components/Button';
 import { useTheme } from '@/contexts/ThemeContext';
 import { useSubscription } from '@/contexts/SubscriptionContext';
 import { typography } from '@/constants/typography';
-import { spacing, radius } from '@/constants/spacing';
+import { spacing } from '@/constants/spacing';
 import { RootStackParamList } from '@/navigation/types';
 
 type Route = RouteProp<RootStackParamList, 'Paywall'>;
@@ -74,7 +74,7 @@ export function PaywallScreen() {
 
       {isPremium ? (
         <Card>
-          <Text style={[typography.bodyMedium, { color: theme.text, textAlign: 'center' }]}>You're all set — Premium is active.</Text>
+          <Text style={[typography.bodyMedium, { color: theme.text, textAlign: 'center' }]}>You&apos;re all set — Premium is active.</Text>
         </Card>
       ) : packages.length > 0 ? (
         packages.map((pkg) => (
