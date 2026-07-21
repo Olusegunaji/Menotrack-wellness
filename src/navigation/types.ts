@@ -8,7 +8,6 @@ export type RootStackParamList = {
 
 export type HomeStackParamList = {
   HomeScreen: undefined;
-  SymptomLog: { symptomKey?: string } | undefined;
 };
 
 export type LogStackParamList = {

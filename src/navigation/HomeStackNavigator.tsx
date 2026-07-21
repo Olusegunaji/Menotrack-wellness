@@ -2,7 +2,6 @@ import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { HomeStackParamList } from './types';
 import { HomeScreen } from '@/screens/home/HomeScreen';
-import { SymptomLogScreen } from '@/screens/log/SymptomLogScreen';
 import { useTheme } from '@/contexts/ThemeContext';
 
 const Stack = createNativeStackNavigator<HomeStackParamList>();
@@ -19,7 +18,6 @@ export function HomeStackNavigator() {
       }}
     >
       <Stack.Screen name="HomeScreen" component={HomeScreen} options={{ title: 'MenoTrack' }} />
-      <Stack.Screen name="SymptomLog" component={SymptomLogScreen} options={{ title: 'Log Symptom' }} />
     </Stack.Navigator>
   );
 }

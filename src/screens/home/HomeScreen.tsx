@@ -1,7 +1,6 @@
 import React, { useCallback, useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
 import { ScreenContainer } from '@/components/ScreenContainer';
 import { SectionHeader } from '@/components/SectionHeader';
@@ -20,9 +19,6 @@ import { getAllCycleLogs, getCurrentCycleLog, predictNextCycle, CyclePrediction 
 import { getUserProfile } from '@/db/profileRepo';
 import { SymptomLog, CycleLog } from '@/db/types';
 import { formatDisplayDate, formatDisplayTime, currentCycleDay } from '@/utils/date';
-import { HomeStackParamList } from '@/navigation/types';
-
-type Navigation = NativeStackNavigationProp<HomeStackParamList>;
 
 // A soft, encouraging daily target for the wellness ring — not a requirement, just enough
 // to fill the ring and feel like a small win on a day with a few entries.
@@ -36,7 +32,6 @@ function greeting(name: string | null): string {
 
 export function HomeScreen() {
   const { theme } = useTheme();
-  const navigation = useNavigation<Navigation>();
   const rootNavigation = useNavigation<any>();
   const [loading, setLoading] = useState(true);
   const [logging, setLogging] = useState(false);
@@ -116,10 +111,14 @@ export function HomeScreen() {
             key={s.key}
             label={s.label}
             icon={s.icon as never}
-            onPress={() => navigation.navigate('SymptomLog', { symptomKey: s.key })}
+            onPress={() => rootNavigation.navigate('LogTab', { screen: 'SymptomLog', params: { symptomKey: s.key } })}
           />
         ))}
-        <Chip label="More symptoms…" icon="add-outline" onPress={() => navigation.navigate('SymptomLog', {})} />
+        <Chip
+          label="More symptoms…"
+          icon="add-outline"
+          onPress={() => rootNavigation.navigate('LogTab', { screen: 'SymptomLog' })}
+        />
       </View>
 
       <SectionHeader title="Cycle status" />
